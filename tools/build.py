@@ -138,10 +138,10 @@ def build():
     from makers import M, S as MS
     def money(x):
         if x['lo'] is None: return 'Call for price'
-        if x['hi']: return f"${x['lo']:,} to ${x['hi']:,}"
-        return f"From ${x['lo']:,}" if 'start' in x['note'] or 'from' in x['note'].lower() or x['s'] in ('js','fr','rs') else f"${x['lo']:,}"
+        if x['hi'] and x['hi'] != x['lo']: return f"${x['lo']:,} to ${x['hi']:,}"
+        return f"From ${x['lo']:,}" if 'start' in x['note'] or 'from' in x['note'].lower() or x['s'] in ('js','fr','rs','mart','sting','wayne') else f"${x['lo']:,}"
     def state(x):
-        f = re.search(r'\b(AZ|AL|CA|OK|PA|TN|TX|UT)\b', x['place'])
+        f = re.search(r'\b(AZ|AL|CA|CO|MT|NM|OK|PA|TN|TX|UT)\b', x['place'])
         return f.group(1) if f else {'Texas': 'TX', 'Montana': 'MT'}.get(x['place'], '')
     cards = ''
     for x in sorted(M, key=lambda x: (x['old'], x['lo'] is None, x['n'].lower())):
