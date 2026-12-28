@@ -58,15 +58,8 @@ M = [
  m('Troy West','wsa','Azle, TX','76020',note='Saddle maker with a calf and team roping background.'),
  m('Geno’s Custom Saddles','azh','401 E. Allen Street, Tombstone, AZ','85638','','https://deambrose.com/',note='Custom saddle maker. Ask about a roping build.'),
  m('Ben’s Saddlery','azh','174 N. Tegner Street, Wickenburg, AZ','85390','928-684-2683','https://benssaddlery.com/',note='Saddle shop. Ask about roping saddle stock.'),
- m('Ammerman Saddlery','trj07',phone='361-293-2691',web='http://www.carlammermansaddles.com/',old=True),
- m('Cowboy Classic Saddlery','trj07','Tolar, TX','76476','888-483-9921',old=True),
- m('Crates','trj07',phone='423-622-7503',web='http://www.cratesleather.com/',old=True),
  m('Dale Chavez Saddlery','trj07',phone='800-560-8225',web='http://www.dalechavezsaddles.com/',old=True),
- m('DHS Saddles','trj07',phone='888-844-8225',old=True),
- m('Master Saddles','trj07',phone='940-626-8408',old=True),
  m('Reinsman','trj07',phone='423-559-8799',web='http://www.reinsman.com/',old=True),
- m('Running P Saddlery','trj07',phone='866-383-0594',old=True),
- m('Simco / Longhorn','trj07',phone='800-251-6294',old=True),
 ]
 
 S.update({
@@ -74,7 +67,6 @@ S.update({
  'sting':('https://stingsaddlery.com/custom-saddles-1','Sterling Campbell'),
  'wayne':('https://wpsaddleshop.net/custom-saddles-1','Wayne’s Place'),
  'kading':('https://kadingsaddlery.com/','Kading Saddlery'),
- 'kent':('https://kc-saddlery.com/handmade-western-saddles-arizona/','Kent Cannon Saddlery'),
  'colo':('https://www.coloradosaddlery.com/products/team-roper-15-6','Colorado Saddlery'),
  'sher':('https://sheridanbuckleco.com/collections/roping-saddles','Sheridan Saddle Co.'),
  'stt':('https://southtexastack.com/products/stt-full-roughout-team-roper','South Texas Tack'),
@@ -89,7 +81,6 @@ upd('Martin Saddlery', lo=5178, hi=None, s='mart', note='Starting price for made
 upd('Sterling Campbell Custom Saddles', lo=5000, hi=None, s='sting', place='68 Montgomery Dr., Hilger, MT', z='59451', phone='406-899-3029', web='https://stingsaddlery.com/', note='The maker’s page gives both $5,000 and $8,000 as a starting price; confirm when ordering.')
 M.append(m('Wayne’s Place Saddlery','wayne',place='5804 S. 339th Ave., Tonopah, AZ',z='85354',phone='602-695-1221',web='https://wpsaddleshop.net/',lo=3200,hi=None,note='Custom saddle base price; $3,600 in Hermann Oak. Tooling is extra.'))
 M.append(m('Kading Saddlery','kading',place='445 S. David Circle, Casa Grande, AZ',z='85194',phone='520-510-8467',web='https://kadingsaddlery.com/',lo=None,hi=None,note='Ask about roping saddles.'))
-M.append(m('Kent Cannon Saddlery','kent',place='Douglas, AZ',z='85607',phone='',web='https://kc-saddlery.com/',lo=None,hi=None,note=''))
 M.append(m('Colorado Saddlery','colo',place='3300 W. 71st Ave., Westminster, CO',z='80030',phone='303-572-8350',web='https://www.coloradosaddlery.com/',lo=3200,hi=3200,note='Team Roper 15.5″ list price; shown sold out.'))
 M.append(m('Sheridan Saddle Co.','sher',place='295 Hallas Road, Anthony, NM',z='88021',phone='915-637-6298',web='https://sheridanbuckleco.com/',lo=800,hi=1150,note='In-stock team ropers. The page does not say new or used.'))
 M.append(m('South Texas Tack','stt',place='4765 US-290, Brenham, TX',z='77833',phone='979-421-9072',web='https://southtexastack.com/',lo=3095,hi=3095,note='Full roughout team roper, sale price.'))
