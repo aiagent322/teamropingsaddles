@@ -13,8 +13,6 @@ D = {
   [(T+'?p=10746','Team Roping Journal, 2014')], {}),
 'Corriente Saddle Co.': ('An El Paso family business. Wayne Baize started the saddle and tack side, and his son Bode Baize, a team roper, added buckles and awards. It is known for lower-priced saddles, including many youth saddles.',
   [('https://rodeolife.com/association/meet-the-member-bode-baize/','Rodeo Life'),(T+'?p=10746','Team Roping Journal, 2014')], dict(place='El Paso, TX', z='79901')),
-'Bob’s Custom Saddles': ('Building custom western saddles since 1977, with Hermann Oak leather, sheepskin and sterling or silver-overlay trim. It is best known in reining, where it has been the official NRHA saddle, and also lists roping models.',
-  [('https://nrha.com/bobs','NRHA'),('https://nrha.com/?p=24179','NRHA')], {}),
 'Teskey’s Saddlery': ('Michael and Anissa Teskey opened their saddle and tack shop in Weatherford, Texas, in 1998. It has grown into a large western store that builds its own custom, trophy and team roping saddles.',
   [('https://teskeys.com/blogs/news/teskeys-saddle-shop',"Teskey's"),('https://teskeys.com/pages/store-directions','store directions')], dict(place='3001 West I-20, Weatherford, TX', z='76087')),
 'Robbie Phillips Custom Saddlery': ('A custom shop that prices its roping saddles openly: team ropers and breakaway or calf ropers each have a starting price, with sample builds showing tooling, seat and cantle choices. Orders start with a text or email.', [], {}),
