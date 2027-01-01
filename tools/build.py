@@ -92,7 +92,8 @@ def build():
     def block(cat):
         return ''.join(f'<section class="qa" id="{slug(q)}"><h3>{e(q)}</h3><p>{e(a)}</p>{src(*S[s]) if s else ""}</section>' for q, a, s in QA[cat])
 
-    ALT = {'stirrup': 'Rawhide-covered roping stirrup, front and side views',
+    ALT = {'horn': 'Roping saddle horn with a black rubber wrap',
+           'stirrup': 'Rawhide-covered roping stirrup, front and side views',
            'pads': 'Woven western saddle pad with a leather wear patch',
            'history': 'Tooled leather western saddle, side view'}
     def topic(name, title, desc, h1, img, cats, extra=''):
@@ -247,7 +248,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .grid{display:grid;gap:16px;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 .grid.four{grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#fff;border-bottom:4px solid var(--brown);color:var(--char);text-decoration:none}.card img{width:100%;aspect-ratio:4/5;object-fit:cover}.card span{display:block;padding:8px 12px}.card p{margin:.2em 0;font-size:.92rem}
-.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
+.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.lead[src$="horn.webp"]{object-position:top}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
 .box,.listing{background:#fff;border-top:4px solid var(--brown);padding:14px;min-width:0}
 .listing .big{width:100%;aspect-ratio:4/5;object-fit:cover}.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}.thumbs button{border:0;padding:0;background:none;cursor:pointer}.thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
 select{font:inherit;padding:11px;border:2px solid var(--brown);border-radius:3px;background:#fff}[hidden]{display:none!important}#mp{width:auto}.price{font:1.8rem Bebas,Impact,sans-serif;color:var(--red);margin:0}
