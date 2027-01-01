@@ -49,6 +49,14 @@ def finish(doc):
         return f'src="/{m.group(1)}" width="{w}" height="{h}"'
     return re.sub(r'src="/(img/[^"]+)"', size, doc)
 
+NETWORK = [('westernsaddles.ai', 'WesternSaddles.ai'), ('certifiedusedsaddles.com', 'CertifiedUsedSaddles.com'),
+           ('reiningsaddles.com', 'ReiningSaddles.com'), ('cuttingsaddles.com', 'CuttingSaddles.com'),
+           ('cowhorsessaddles.com', 'CowHorsesSaddles.com'), ('ranchhorsesaddles.com', 'RanchHorseSaddles.com'),
+           ('reininghorses.ai', 'ReiningHorses.ai')]
+
+def network():
+    return ''.join(f'<a href="https://{d}/">{n}</a>' for d, n in NETWORK)
+
 def page(name, title, desc, body, script=''):
     if name != '404.html':
         PAGES.append((name, title, desc))
@@ -73,6 +81,7 @@ def page(name, title, desc, body, script=''):
 <nav id="nav">{nav}</nav></header>
 <main>{body}</main>
 <footer><p>{ext(TRAI, "Find a roping on TeamRoping.ai")}</p>
+<h2>The Saddle Network</h2><p class="net">{network()}</p>
 <p>Prices, addresses and specs were checked {CHECKED}. Confirm them with the seller before you buy or drive.</p></footer>
 <script>var m=document.querySelector('.menu');m.onclick=function(){{var o=document.getElementById('nav').classList.toggle('open');m.setAttribute('aria-expanded',o)}}</script>
 {script}</body></html>'''
@@ -265,7 +274,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .grid{display:grid;gap:16px;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 .grid.four{grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#fff;border-bottom:4px solid var(--brown);color:var(--char);text-decoration:none}.card img{width:100%;aspect-ratio:4/5;object-fit:cover}.card span{display:block;padding:8px 12px}.card p{margin:.2em 0;font-size:.92rem}
-.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.lead[src$="horn.webp"]{object-position:top}.card:not(:has(img)){background:var(--char);color:var(--ivory);display:flex;align-items:center;justify-content:center;text-align:center;min-height:96px}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
+.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.lead[src$="horn.webp"]{object-position:top}.card:not(:has(img)){background:var(--char);color:var(--ivory);display:flex;align-items:center;justify-content:center;text-align:center;min-height:96px}footer h2{font-size:1.3rem;border:0;margin:18px 0 4px;color:inherit}footer .net{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}footer .net a{padding:8px 0}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
 .box,.listing{background:#fff;border-top:4px solid var(--brown);padding:14px;min-width:0}
 .listing .big{width:100%;aspect-ratio:4/5;object-fit:cover}.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}.thumbs button{border:0;padding:0;background:none;cursor:pointer}.thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
 select{font:inherit;padding:11px;border:2px solid var(--brown);border-radius:3px;background:#fff}[hidden]{display:none!important}#mp{width:auto}.price{font:1.8rem Bebas,Impact,sans-serif;color:var(--red);margin:0}
