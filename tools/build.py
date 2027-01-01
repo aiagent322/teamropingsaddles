@@ -2,6 +2,7 @@
 """Builds TeamRopingSaddles.com into ../site. Every fact carries its source link.
 Run: python3 tools/build.py"""
 import json, os, html, re, sys
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import S, QA
 
@@ -38,8 +39,19 @@ NAV = [('history.html', 'History'), ('types.html', 'Types'), ('horn-wraps.html',
 
 PAGES = []
 
+def finish(doc):
+    """Link to the served (extensionless) URLs, use root paths, and size images."""
+    doc = doc.replace('href="index.html"', 'href="/"')
+    doc = re.sub(r'href="([a-z0-9-]+)\.html"', r'href="/\1"', doc)
+    doc = re.sub(r'(href|src)="(styles\.css|img/|js/)', r'\1="/\2', doc)
+    def size(m):
+        w, h = Image.open(os.path.join(ROOT, m.group(1))).size
+        return f'src="/{m.group(1)}" width="{w}" height="{h}"'
+    return re.sub(r'src="/(img/[^"]+)"', size, doc)
+
 def page(name, title, desc, body, script=''):
-    PAGES.append((name, title, desc))
+    if name != '404.html':
+        PAGES.append((name, title, desc))
     path = '' if name == 'index.html' else name[:-5]
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in NAV)
     doc = f'''<!doctype html>
@@ -50,7 +62,9 @@ def page(name, title, desc, body, script=''):
 <link rel="canonical" href="{BASE}/{path}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{BASE}/{path}">
-<meta property="og:image" content="{BASE}/img/hero.webp">
+<meta property="og:image" content="{BASE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">{'<meta name="robots" content="noindex">' if name == '404.html' else ''}
 <link rel="stylesheet" href="styles.css">
 </head><body>
 <header><a class="brand" href="index.html">TeamRoping<b>Saddles</b></a>
@@ -62,7 +76,7 @@ def page(name, title, desc, body, script=''):
 <p>Prices, addresses and specs were checked {CHECKED}. Confirm them with the seller before you buy or drive.</p></footer>
 <script>var m=document.querySelector('.menu');m.onclick=function(){{var o=document.getElementById('nav').classList.toggle('open');m.setAttribute('aria-expanded',o)}}</script>
 {script}</body></html>'''
-    open(os.path.join(ROOT, name), 'w').write(doc)
+    open(os.path.join(ROOT, name), 'w').write(finish(doc))
 
 def slug(q):
     return re.sub(r'[^a-z0-9]+', '-', q.lower()).strip('-')
@@ -174,7 +188,7 @@ function run(){var w=$('mq').value.toLowerCase().trim(),st=$('ms').value,o=$('mo
         cells = ''.join(f'<td data-l="{h}">{e(v) if v else "<i>Not checked</i>"}</td>' for h, v in zip(heads[1:7], r[1:7]))
         trs += f'<tr><th>{e(r[0])}</th>{cells}<td data-l="Source">{ext(*r[7])}</td></tr>'
     page('compare.html', 'Compare Team Roping Saddles: Specs and Prices',
-      'Side by side prices, seat sizes and published specs for new Cactus and Martin team roping saddles, with seat sizes and a source for every line.',
+      'Side by side prices, seat sizes and published specs for new Cactus and Martin team roping saddles, with a source on every line.',
       f'''<h1>Compare saddles</h1><p>"Not checked" means the detail was not on the page reviewed. Ask the seller.</p>
 <table><thead><tr>{"".join(f"<th>{h}</th>" for h in heads)}</tr></thead><tbody>{trs}</tbody></table>''')
 
@@ -223,6 +237,9 @@ document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var z=doc
 document.getElementById('geo').onclick=function(){if(!navigator.geolocation){msg.textContent='Location is not available. Enter a ZIP code.';return}msg.textContent='Finding your location…';navigator.geolocation.getCurrentPosition(function(p){sort([p.coords.latitude,p.coords.longitude],'your location')},function(){msg.textContent='Location was not shared. Enter a ZIP code.'},{timeout:10000})};
 </script>''')
 
+    page('404.html', 'Page Not Found | TeamRopingSaddles', 'That page is not on TeamRopingSaddles.com.',
+      '<h1>Page not found</h1><p>That address is not on this site.</p><p><a class="btn" href="index.html">Home</a> <a class="btn" href="questions.html">Questions &amp; Answers</a></p>')
+
     open(os.path.join(ROOT, 'styles.css'), 'w').write(CSS)
     urls = ''.join(f'<url><loc>{BASE}/{"" if n == "index.html" else n[:-5]}</loc></url>' for n, _, _ in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -233,7 +250,7 @@ document.getElementById('geo').onclick=function(){if(!navigator.geolocation){msg
 CSS = '''@font-face{font-family:Bebas;src:url(fonts/bebas.woff2) format("woff2");font-display:swap}
 :root{--char:#232323;--brown:#7a4a2a;--ivory:#f6f0e3;--red:#b3121d}
 *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--char);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-img{max-width:100%;display:block}a{color:var(--red)}
+img{max-width:100%;height:auto;display:block}a{color:var(--red)}
 h1,h2,h3,.brand,.marks a,nav a,.btn{font-family:Bebas,Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1.1}
 h1{font-size:2.6rem;margin:.6em 0 .3em}h2{font-size:1.9rem;margin:1.4em 0 .4em;border-bottom:3px solid var(--brown)}h3{font-size:1.45rem;margin:.2em 0}
 header{background:var(--char);display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-bottom:4px solid var(--red)}
@@ -248,7 +265,7 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .grid{display:grid;gap:16px;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 .grid.four{grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#fff;border-bottom:4px solid var(--brown);color:var(--char);text-decoration:none}.card img{width:100%;aspect-ratio:4/5;object-fit:cover}.card span{display:block;padding:8px 12px}.card p{margin:.2em 0;font-size:.92rem}
-.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.lead[src$="horn.webp"]{object-position:top}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
+.lead{width:100%;max-width:420px;max-height:420px;object-fit:cover}img[src$="stirrup.webp"],img[src$="pads.webp"],img[src$="history.webp"]{object-fit:contain!important;background:#fff}.lead[src$="horn.webp"]{object-position:top}.card:not(:has(img)){background:var(--char);color:var(--ivory);display:flex;align-items:center;justify-content:center;text-align:center;min-height:96px}.qa{background:#fff;border-left:4px solid var(--brown);padding:10px 14px;margin:10px 0}.qa p{margin:.3em 0}
 .box,.listing{background:#fff;border-top:4px solid var(--brown);padding:14px;min-width:0}
 .listing .big{width:100%;aspect-ratio:4/5;object-fit:cover}.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}.thumbs button{border:0;padding:0;background:none;cursor:pointer}.thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
 select{font:inherit;padding:11px;border:2px solid var(--brown);border-radius:3px;background:#fff}[hidden]{display:none!important}#mp{width:auto}.price{font:1.8rem Bebas,Impact,sans-serif;color:var(--red);margin:0}

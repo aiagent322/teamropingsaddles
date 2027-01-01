@@ -5,7 +5,8 @@ srv=subprocess.Popen([sys.executable,'-m','http.server','8765'],stdout=subproces
 bad=[]
 for f in glob.glob('*.html'):
     for l in re.findall(r'(?:href|src|data-i)="([^"#:]+)"',open(f).read()):
-        if not os.path.exists(l): bad.append((f,l))
+        t=l.lstrip('/') or 'index.html'
+        if not (os.path.exists(t) or os.path.exists(t+'.html')): bad.append((f,l))
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w,h in ((390,844),(1280,900)):

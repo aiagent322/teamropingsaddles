@@ -8,7 +8,7 @@ Static site. Edit `tools/`, then rebuild; do not hand-edit generated pages.
 - `site/` is the folder to serve.
 - Maker records: `tools/makers.py`. Descriptions and sources: `tools/descriptions.py`.
 
-## Status (2026-12-28)
-- Not live. Private preview only.
+## Status (2027-01-01)
+- Live at https://teamropingsaddles.com (Cloudflare Pages project `teamropingsaddles`, direct upload).
+- GitHub pushes do not publish. Publish: `npx wrangler pages deploy site --project-name teamropingsaddles --branch main`
 - Directory: 38 makers, 22 with a published price.
-- Next: update the images in `site/img/`. Al Dunning (aldunning.com) was requested as the image source; no images taken yet (the site returned 403).
